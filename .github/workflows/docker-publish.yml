@@ -23,3 +23,11 @@ jobs:
           context: .
           push: true
           tags: sullyvian/page-perso-free
+
+      - name: Update Docker Hub Description
+        uses: peter-evans/dockerhub-description@v4
+        with:
+          username: sullyvian
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: sullyvian/page-perso-free
+          readme-filepath: ./README.md
